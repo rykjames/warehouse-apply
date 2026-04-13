@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Application – Warehouse Associate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #01696f;
+    --teal-dark: #0c4e54;
+    --teal-light: #cedcd8;
+    --bg: #f0f4f4;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e0e0e0;
+    --error: #dc2626;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  html, body {
+    font-family: "Inter", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: auto !important;
+    overflow-y: visible !important;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0c4e54 0%, #01696f 60%, #1a9099 100%);
+    color: white; padding: 44px 24px 52px; text-align: center; position: relative; overflow: hidden;
+  }
+  .header::before {
+    content:""; position:absolute; top:-60px; right:-60px;
+    width:200px; height:200px; background:rgba(255,255,255,0.05); border-radius:50%;
+  }
+  .header-badge {
+    display:inline-block; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25);
+    border-radius:20px; padding:5px 14px; font-size:12px; font-weight:600;
+    letter-spacing:0.8px; text-transform:uppercase; margin-bottom:16px;
+  }
+  .header h1 { font-size: clamp(22px,5vw,32px); font-weight:700; margin-bottom:10px; line-height:1.2; }
+  .header p  { font-size:15px; opacity:0.85; max-width:500px; margin:0 auto; line-height:1.6; }
+
+  /* ── LAYOUT ── */
+  .container { max-width:680px; margin:-24px auto 40px; padding:0 16px; position:relative; z-index:1; }
+
+  /* ── SECTION CARDS ── */
+  .section-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:20px; }
+  .section-header { display:flex; align-items:center; gap:12px; padding:18px 24px 16px; border-bottom:1px solid var(--border); }
+  .section-icon { width:36px; height:36px; background:var(--teal-light); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .section-title { font-size:16px; font-weight:700; color:var(--teal-dark); }
+  .section-subtitle { font-size:12px; color:var(--muted); margin-top:2px; }
+  .section-body { padding:20px 24px 24px; display:flex; flex-direction:column; gap:18px; }
+
+  /* ── FIELDS ── */
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+  /* ── INPUTS — 16px prevents iOS auto-zoom ── */
+  label { font-size:13px; font-weight:600; color:#374151; }
+  label .req { color:var(--error); margin-left:2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  textarea {
+    width:100%;
+    padding:11px 14px;
+    border:1.5px solid var(--border);
+    border-radius:8px;
+    font-size:16px;          /* 16px minimum prevents iOS Safari auto-zoom */
+    font-family:inherit;
+    color:var(--text);
+    background:white;
+    transition:border-color 0.18s, box-shadow 0.18s;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(1,105,111,0.12);
+  }
+  textarea { resize:vertical; min-height:90px; line-height:1.5; }
+  select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;
+  }
+
+  /* ── HINT TEXT ── */
+  .hint {
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.5;
+    margin-top:2px;
+  }
+
+  /* ── RADIO / CHECKBOX PILLS ── */
+  .radio-group, .check-group { display:flex; flex-wrap:wrap; gap:8px; }
+  .radio-option, .check-option {
+    display:flex; align-items:center; gap:8px; padding:9px 14px;
+    border:1.5px solid var(--border); border-radius:8px; cursor:pointer;
+    font-size:14px; font-weight:500; color:#374151;
+    transition:all 0.15s; background:white; user-select:none;
+  }
+  .radio-option.active, .check-option.active {
+    background:var(--teal-light); border-color:var(--teal); color:var(--teal-dark);
+  }
+  .radio-option input, .check-option input { display:none; }
+
+  /* ── SLIDERS ── */
+  .slider-wrap { display:flex; flex-direction:column; gap:8px; }
+  .slider-labels { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+  input[type="range"] { width:100%; accent-color:var(--teal); height:6px; cursor:pointer; padding:0; }
+  .slider-value { text-align:center; font-size:24px; font-weight:700; color:var(--teal); }
+
+  /* ── SUBMIT ── */
+  .submit-card {
+    background:white; border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:28px 24px; text-align:center; margin-bottom:32px;
+  }
+  .submit-note { font-size:13px; color:var(--muted); margin-bottom:20px; line-height:1.6; }
+  .btn-submit {
+    display:inline-flex; align-items:center; gap:10px; background:var(--teal);
+    color:white; border:none; border-radius:10px; padding:15px 36px;
+    font-size:16px; font-weight:700; cursor:pointer;
+    transition:background 0.18s, transform 0.12s; letter-spacing:0.3px;
+    width:100%; justify-content:center; max-width:360px;
+  }
+  .btn-submit:hover { background:var(--teal-dark); transform:translateY(-1px); }
+  .btn-submit:disabled { opacity:0.6; transform:none; cursor:not-allowed; }
+
+  /* ── SUCCESS SCREEN ── */
+  #success-screen {
+    display:none; background:white; border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:48px 32px; text-align:center; margin:24px 0;
+  }
+  .success-icon {
+    width:72px; height:72px; background:#dcfce7; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:36px; margin:0 auto 20px;
+  }
+  #success-screen h2 { font-size:22px; font-weight:700; margin-bottom:10px; color:var(--teal-dark); }
+  #success-screen p { color:var(--muted); font-size:15px; max-width:380px; margin:0 auto; line-height:1.6; }
+
+  /* ── MOBILE OVERRIDES ── */
+  @media (max-width:560px) {
+    .field-row { grid-template-columns:1fr; }
+
+    .section-body { padding:16px 16px 20px; }
+    .section-header { padding:14px 16px 12px; }
+
+    /* Stack the Important Details 2-col grid to 1 col */
+    .details-grid { grid-template-columns:1fr !important; }
+
+    .radio-option, .check-option { font-size:15px; padding:10px 14px; }
+    .btn-submit { font-size:15px; padding:15px 24px; }
+
+    .header { padding:32px 20px 44px; }
+    .container { padding:0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="header">
+  <div class="header-badge">&#128230; Now Hiring</div>
+  <h1>Warehouse Associate<br>/ Fulfillment Team Member</h1>
+  <p>E-commerce mystery box business &mdash; Irvine, CA<br>Full-time &middot; Long-term opportunity &middot; Room to grow</p>
+</div>
+
+<div class="container">
+<form id="appForm" novalidate>
+
+<!-- ══════════ 1. BASIC INFORMATION ══════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <div class="section-icon">&#128100;</div>
+    <div>
+      <div class="section-title">Basic Information</div>
+      <div class="section-subtitle">Tell us a little about yourself</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field-row">
+      <div class="field">
+        <label>First Name <span class="req">*</span></label>
+        <input type="text" name="first_name" placeholder="First" required>
+      </div>
+      <div class="field">
+        <label>Last Name <span class="req">*</span></label>
+        <input type="text" name="last_name" placeholder="Last" required>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Phone Number <span class="req">*</span></label>
+        <input type="tel" name="phone" placeholder="(714) 000-0000" required>
+      </div>
+      <div class="field">
+        <label>Email Address <span class="req">*</span></label>
+        <input type="email" name="email" placeholder="you@example.com" required>
+        <span class="hint">Backup contact in case we can't reach you by phone</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Age <span class="req">*</span></label>
+        <input type="number" name="age" placeholder="e.g. 24" min="16" max="75" required>
+      </div>
+      <div class="field">
+        <label>City / Area <span class="req">*</span></label>
+        <input type="text" name="city" placeholder="e.g. Irvine, Anaheim…" required>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Instagram Handle</label>
+        <input type="text" name="instagram" placeholder="@yourhandle">
+        <span class="hint">Optional — we may use this as part of our review process</span>
+      </div>
+      <div class="field">
+        <label>Previous Hourly Pay <span class="req">*</span></label>
+        <input type="text" name="prev_pay" placeholder="e.g. $16/hr, $18.50/hr" required>
+        <span class="hint">What you made at your most recent job</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Do you have reliable transportation? <span class="req">*</span></label>
+      <div class="radio-group" data-name="transport">
+        <div class="radio-option" data-value="Yes, I have a car"><input type="radio" name="transport" value="Yes, I have a car"> Yes, I have a car</div>
+        <div class="radio-option" data-value="Yes, other transport"><input type="radio" name="transport" value="Yes, other transport"> Yes, other transport</div>
+        <div class="radio-option" data-value="No"><input type="radio" name="transport" value="No"> No</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Do you have a smartphone you can use at work? <span class="req">*</span></label>
+      <div class="radio-group" data-name="smartphone">
+        <div class="radio-option" data-value="Yes"><input type="radio" name="smartphone" value="Yes"> Yes</div>
+        <div class="radio-option" data-value="No"><input type="radio" name="smartphone" value="No"> No</div>
+      </div>
+      <span class="hint">Employees use Amazon, Walmart, and Google apps to look up product values on the job</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ IMPORTANT DETAILS ══════════ -->
+<div class="section-card" style="border:2px solid #01696f;">
+  <div class="section-header" style="background:#f0f7f7;">
+    <div class="section-icon">&#128203;</div>
+    <div>
+      <div class="section-title">Important Details — Please Read First</div>
+      <div class="section-subtitle">Make sure this role is the right fit before applying</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="details-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+
+      <div style="background:#f0f7f7; border:1.5px solid #c8dedd; border-radius:8px; padding:14px;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#0c4e54; margin-bottom:5px;">&#128181; Starting Pay</div>
+        <div style="font-size:16px; font-weight:800; color:#01696f;">$20/hr &ndash; $25/hr</div>
+        <div style="font-size:12.5px; color:#555; margin-top:4px; line-height:1.5;">Reliable performers move to <strong>$25/hr quickly</strong> — based on work ethic, dependability, and attitude. We reward people who show up.</div>
+      </div>
+
+      <div style="background:#f0f7f7; border:1.5px solid #c8dedd; border-radius:8px; padding:14px;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#0c4e54; margin-bottom:5px;">&#128205; Location</div>
+        <div style="font-size:16px; font-weight:800; color:#01696f;">Irvine, CA</div>
+        <div style="font-size:12.5px; color:#555; margin-top:4px; line-height:1.5;">Exact address shared privately once we confirm you're a good fit. Do not apply if you cannot reliably commute to Irvine.</div>
+      </div>
+
+      <div style="background:#f0f7f7; border:1.5px solid #c8dedd; border-radius:8px; padding:14px;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#0c4e54; margin-bottom:5px;">&#9200; Hours</div>
+        <div style="font-size:16px; font-weight:800; color:#01696f;">Mon – Sat, Flexible</div>
+        <div style="font-size:12.5px; color:#555; margin-top:4px; line-height:1.5;">Full-time and part-time available. Orders placed before 11 AM must ship same day — punctuality in the morning is critical.</div>
+      </div>
+
+      <div style="background:#fff3f3; border:1.5px solid #f5c6c6; border-radius:8px; padding:14px;">
+        <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#b91c1c; margin-bottom:5px;">&#128691; Non-Smoking Policy</div>
+        <div style="font-size:16px; font-weight:800; color:#b91c1c;">No Smoking On Premises</div>
+        <div style="font-size:12.5px; color:#555; margin-top:4px; line-height:1.5;">Strict 100% non-smoking workplace. Applies at all times while on premises — no exceptions.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ 2. WORK EXPERIENCE ══════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <div class="section-icon">&#128188;</div>
+    <div>
+      <div class="section-title">Work Experience</div>
+      <div class="section-subtitle">Previous jobs and relevant background</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label>Current or most recent job</label>
+      <input type="text" name="current_job" placeholder="Job title and company name">
+    </div>
+
+    <div class="field">
+      <label>Have you worked in a warehouse, shipping, or fulfillment role before? <span class="req">*</span></label>
+      <div class="radio-group" data-name="warehouse_exp">
+        <div class="radio-option" data-value="Yes – direct warehouse or shipping experience"><input type="radio" name="warehouse_exp" value="Yes – direct warehouse or shipping experience"> Yes &ndash; warehouse or shipping</div>
+        <div class="radio-option" data-value="Yes – related physical labor (construction, moving, trades, etc.)"><input type="radio" name="warehouse_exp" value="Yes – related physical labor (construction, moving, trades, etc.)"> Yes &ndash; physical labor (construction, moving, etc.)</div>
+        <div class="radio-option" data-value="No, but I'm a fast learner and not afraid of hard work"><input type="radio" name="warehouse_exp" value="No, but I'm a fast learner and not afraid of hard work"> No, but I&apos;m a fast learner and not afraid of hard work</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Briefly describe your work history <span class="req">*</span></label>
+      <textarea name="work_history" placeholder="e.g. I worked at Amazon for 2 years doing pick/pack, then at a local moving company…" required></textarea>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ 3. FIT FOR THE JOB ══════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <div class="section-icon">&#128170;</div>
+    <div>
+      <div class="section-title">Fit for This Job</div>
+      <div class="section-subtitle">Physical ability and work style</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label>Are you comfortable being on your feet most of the day? <span class="req">*</span></label>
+      <div class="radio-group" data-name="on_feet">
+        <div class="radio-option" data-value="Yes, no problem"><input type="radio" name="on_feet" value="Yes, no problem"> Yes, no problem</div>
+        <div class="radio-option" data-value="Yes, I can manage"><input type="radio" name="on_feet" value="Yes, I can manage"> Yes, I can manage</div>
+        <div class="radio-option" data-value="I have some limitations"><input type="radio" name="on_feet" value="I have some limitations"> I have some limitations</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Can you lift and carry boxes up to 25 lbs regularly? <span class="req">*</span></label>
+      <span class="hint">Some items may be heavier. This is a very physical job.</span>
+      <div class="radio-group" data-name="lifting">
+        <div class="radio-option" data-value="Yes, easily"><input type="radio" name="lifting" value="Yes, easily"> Yes, easily</div>
+        <div class="radio-option" data-value="Yes, with some breaks"><input type="radio" name="lifting" value="Yes, with some breaks"> Yes, with breaks</div>
+        <div class="radio-option" data-value="I have some limits"><input type="radio" name="lifting" value="I have some limits"> I have some limits</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>How do you handle a fast-paced, high-volume workday? <span class="req">*</span></label>
+      <div class="radio-group" data-name="fast_pace">
+        <div class="radio-option" data-value="I thrive in it"><input type="radio" name="fast_pace" value="I thrive in it"> I thrive in it</div>
+        <div class="radio-option" data-value="I do well once I adjust"><input type="radio" name="fast_pace" value="I do well once I adjust"> I do well once I adjust</div>
+        <div class="radio-option" data-value="I prefer steady pace"><input type="radio" name="fast_pace" value="I prefer steady pace"> I prefer steady pace</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Are you comfortable making quick judgment calls? <span class="req">*</span></label>
+      <span class="hint">Workers price and build mystery boxes — you'll decide what goes in each box based on value, not just follow a packing list. This requires thinking on your feet.</span>
+      <div class="radio-group" data-name="judgment_calls">
+        <div class="radio-option" data-value="Yes, I'm confident making quick decisions"><input type="radio" name="judgment_calls" value="Yes, I'm confident making quick decisions"> Yes, I'm confident making quick decisions</div>
+        <div class="radio-option" data-value="Yes, once I learn the system"><input type="radio" name="judgment_calls" value="Yes, once I learn the system"> Yes, once I learn the system</div>
+        <div class="radio-option" data-value="I prefer clear instructions for every step"><input type="radio" name="judgment_calls" value="I prefer clear instructions for every step"> I prefer clear instructions for every step</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>How detail-oriented are you? Rate yourself (1&ndash;10) <span class="req">*</span></label>
+      <span class="hint">Detail-oriented means: you double-check your work, catch mistakes before they happen, follow instructions exactly, and care about getting things right the first time — even when moving fast.</span>
+      <div class="slider-wrap">
+        <div class="slider-value" id="detailVal">7</div>
+        <input type="range" name="detail_rating" min="1" max="10" value="7"
+               oninput="document.getElementById('detailVal').textContent=this.value">
+        <div class="slider-labels"><span>1 &mdash; Not really</span><span>10 &mdash; Super precise</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Comfortable using step ladders to reach high shelves? <span class="req">*</span></label>
+      <div class="radio-group" data-name="ladder">
+        <div class="radio-option" data-value="Yes"><input type="radio" name="ladder" value="Yes"> Yes</div>
+        <div class="radio-option" data-value="Somewhat"><input type="radio" name="ladder" value="Somewhat"> Somewhat</div>
+        <div class="radio-option" data-value="No"><input type="radio" name="ladder" value="No"> No</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ 4. AVAILABILITY ══════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <div class="section-icon">&#128197;</div>
+    <div>
+      <div class="section-title">Availability &amp; Reliability</div>
+      <div class="section-subtitle">Schedule and commitment</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label>Which days are you available? <span class="req">*</span></label>
+      <div class="check-group" data-name="days">
+        <div class="check-option" data-value="Monday"><input type="checkbox" name="days" value="Monday"> Mon</div>
+        <div class="check-option" data-value="Tuesday"><input type="checkbox" name="days" value="Tuesday"> Tue</div>
+        <div class="check-option" data-value="Wednesday"><input type="checkbox" name="days" value="Wednesday"> Wed</div>
+        <div class="check-option" data-value="Thursday"><input type="checkbox" name="days" value="Thursday"> Thu</div>
+        <div class="check-option" data-value="Friday"><input type="checkbox" name="days" value="Friday"> Fri</div>
+        <div class="check-option" data-value="Saturday"><input type="checkbox" name="days" value="Saturday"> Sat</div>
+        <div class="check-option" data-value="Sunday"><input type="checkbox" name="days" value="Sunday"> Sun</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Schedule preference <span class="req">*</span></label>
+      <div class="radio-group" data-name="schedule_type">
+        <div class="radio-option" data-value="Full-time (5 days/week)"><input type="radio" name="schedule_type" value="Full-time (5 days/week)"> Full-time (5 days)</div>
+        <div class="radio-option" data-value="Part-time (3-4 days/week)"><input type="radio" name="schedule_type" value="Part-time (3-4 days/week)"> Part-time (3&ndash;4 days)</div>
+        <div class="radio-option" data-value="Flexible / I have specific availability"><input type="radio" name="schedule_type" value="Flexible / I have specific availability"> Flexible / specific availability</div>
+      </div>
+    </div>
+
+    <div class="field" id="flex-detail-field" style="display:none;">
+      <label>Describe your availability</label>
+      <textarea name="schedule_flex_detail" rows="3" placeholder="e.g. Mon/Wed/Fri full days, Tue mornings only. Unavailable Sundays…"></textarea>
+      <span class="hint">Be as specific as possible so we can see if your schedule works</span>
+    </div>
+
+    <div class="field">
+      <label>Can you consistently arrive on time for a morning shift so same-day orders ship before the 11 AM cutoff? <span class="req">*</span></label>
+      <span class="hint">Any order placed before 11 AM must go out to USPS that same day. The team needs to be in and moving early to hit that window every day.</span>
+      <div class="radio-group" data-name="morning_commit">
+        <div class="radio-option" data-value="Yes, mornings are no problem for me"><input type="radio" name="morning_commit" value="Yes, mornings are no problem for me"> Yes, mornings are no problem</div>
+        <div class="radio-option" data-value="Yes, if I know the schedule in advance"><input type="radio" name="morning_commit" value="Yes, if I know the schedule in advance"> Yes, if I know the schedule ahead of time</div>
+        <div class="radio-option" data-value="Mornings are difficult for me"><input type="radio" name="morning_commit" value="Mornings are difficult for me"> Mornings are difficult for me</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>When can you start?</label>
+      <input type="date" name="start_date">
+    </div>
+
+    <div class="field">
+      <label>Rate your own reliability and punctuality (1&ndash;10) <span class="req">*</span></label>
+      <div class="slider-wrap">
+        <div class="slider-value" id="relVal">8</div>
+        <input type="range" name="reliability_rating" min="1" max="10" value="8"
+               oninput="document.getElementById('relVal').textContent=this.value">
+        <div class="slider-labels"><span>1 &mdash; Sometimes late</span><span>10 &mdash; Always on time</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Have you ever been fired or left a job on bad terms? <span class="req">*</span></label>
+      <div class="radio-group" data-name="fired">
+        <div class="radio-option" data-value="No"><input type="radio" name="fired" value="No"> No</div>
+        <div class="radio-option" data-value="Yes, I can explain"><input type="radio" name="fired" value="Yes, I can explain"> Yes, I can explain</div>
+      </div>
+    </div>
+
+    <div class="field" id="fired-explain-field" style="display:none;">
+      <label>Briefly explain (optional)</label>
+      <textarea name="fired_explain" rows="3" placeholder="No need to go into too much detail"></textarea>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ 5. GOALS ══════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <div class="section-icon">&#128640;</div>
+    <div>
+      <div class="section-title">Goals &amp; Growth Mindset</div>
+      <div class="section-subtitle">We are looking for someone who wants to grow with us</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label>Are you looking for something long-term or short-term? <span class="req">*</span></label>
+      <div class="radio-group" data-name="tenure_goal">
+        <div class="radio-option" data-value="Long-term (6+ months)"><input type="radio" name="tenure_goal" value="Long-term (6+ months)"> Long-term (6+ months)</div>
+        <div class="radio-option" data-value="Medium-term (3-6 months)"><input type="radio" name="tenure_goal" value="Medium-term (3-6 months)"> Medium-term (3&ndash;6 months)</div>
+        <div class="radio-option" data-value="Short-term / seasonal"><input type="radio" name="tenure_goal" value="Short-term / seasonal"> Short-term / seasonal</div>
+        <div class="radio-option" data-value="Not sure yet"><input type="radio" name="tenure_goal" value="Not sure yet"> Not sure yet</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Interested in growing into a lead or supervisor role over time? <span class="req">*</span></label>
+      <div class="radio-group" data-name="growth_interest">
+        <div class="radio-option" data-value="Yes, definitely"><input type="radio" name="growth_interest" value="Yes, definitely"> Yes, definitely</div>
+        <div class="radio-option" data-value="Maybe, open to it"><input type="radio" name="growth_interest" value="Maybe, open to it"> Maybe, open to it</div>
+        <div class="radio-option" data-value="I prefer to stay in my lane"><input type="radio" name="growth_interest" value="I prefer to stay in my lane"> I prefer to stay in my lane</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Comfortable following systems and instructions closely? <span class="req">*</span></label>
+      <div class="radio-group" data-name="coachable">
+        <div class="radio-option" data-value="Yes, completely"><input type="radio" name="coachable" value="Yes, completely"> Yes, completely</div>
+        <div class="radio-option" data-value="Yes, mostly"><input type="radio" name="coachable" value="Yes, mostly"> Yes, mostly</div>
+        <div class="radio-option" data-value="I prefer some flexibility"><input type="radio" name="coachable" value="I prefer some flexibility"> I prefer some flexibility</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ 6. FINAL QUESTIONS ══════════ -->
+<div class="section-card">
+  <div class="section-header">
+    <div class="section-icon">&#9999;&#65039;</div>
+    <div>
+      <div class="section-title">Final Questions</div>
+      <div class="section-subtitle">Almost done!</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="field">
+      <label>Why do you think you would be a good fit? <span class="req">*</span></label>
+      <textarea name="why_fit" rows="5" placeholder="Be honest and specific. Tell us what makes you stand out." required></textarea>
+    </div>
+
+    <div class="field">
+      <label>How did you hear about this position? <span class="req">*</span></label>
+      <select name="referral_source" id="referralSelect" required>
+        <option value="" disabled selected>Select one</option>
+        <option>Facebook</option>
+        <option>Instagram</option>
+        <option>Twitter / Threads</option>
+        <option>Word of mouth / friend</option>
+        <option>Indeed / job board</option>
+        <option>Text message / direct outreach</option>
+        <option>College / campus board</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field" id="referral-other-field" style="display:none;">
+      <label>Please describe how you heard about us</label>
+      <input type="text" name="referral_other" placeholder="Tell us where you saw this…">
+    </div>
+
+    <div class="field">
+      <label>Anything else you want us to know? (optional)</label>
+      <textarea name="extra_info" rows="3" placeholder="Anything not covered above"></textarea>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ SUBMIT ══════════ -->
+<div class="submit-card">
+  <p class="submit-note">
+    By submitting this form you confirm all information is accurate.<br>
+    We will reach out by <strong>phone or text</strong> if you are a good match — keep your phone on.
+  </p>
+  <button type="submit" class="btn-submit">&#128228;&nbsp; Submit Application</button>
+</div>
+
+<div id="success-screen">
+  <div class="success-icon">&#9989;</div>
+  <h2>Application Submitted!</h2>
+  <p style="margin-bottom:12px;">Thank you &mdash; your application was sent successfully.</p>
+  <p>We will review your info and reach out by phone or text if you are a strong match. Please keep your phone on and check your messages.</p>
+</div>
+
+</form>
+</div><!-- /container -->
+
+
+<script>
+// ── Show/hide conditional fields ──────────────────────────────────────────────
+document.addEventListener('change', function(e) {
+  // Flexible schedule detail
+  if (e.target && e.target.name === 'schedule_type') {
+    document.getElementById('flex-detail-field').style.display =
+      e.target.value === 'Flexible / I have specific availability' ? 'flex' : 'none';
+  }
+  // Fired explain
+  if (e.target && e.target.name === 'fired') {
+    document.getElementById('fired-explain-field').style.display =
+      e.target.value === 'Yes, I can explain' ? 'flex' : 'none';
+  }
+  // Referral other
+  if (e.target && e.target.id === 'referralSelect') {
+    document.getElementById('referral-other-field').style.display =
+      e.target.value === 'Other' ? 'flex' : 'none';
+  }
+});
+
+// ── Pill toggle for radio / checkbox ─────────────────────────────────────────
+document.querySelectorAll('.radio-option, .check-option').forEach(function(opt) {
+  opt.addEventListener('click', function() {
+    var input = this.querySelector('input');
+    var group = this.closest('.radio-group, .check-group');
+    if (input.type === 'radio') {
+      group.querySelectorAll('.radio-option').forEach(function(o) { o.classList.remove('active'); });
+      input.checked = true;
+      this.classList.add('active');
+    } else {
+      input.checked = !input.checked;
+      this.classList.toggle('active', input.checked);
+    }
+  });
+});
+
+// ── Form submit ───────────────────────────────────────────────────────────────
+document.getElementById('appForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var valid = true;
+  var firstError = null;
+
+  // Reset styles
+  this.querySelectorAll('input, select, textarea').forEach(function(el) {
+    el.style.borderColor = '';
+  });
+  this.querySelectorAll('.radio-group, .check-group').forEach(function(g) {
+    g.style.outline = '';
+  });
+
+  // Required text / email / tel / number / select / textarea
+  this.querySelectorAll('input[required], select[required], textarea[required]').forEach(function(el) {
+    if (!el.value.trim()) {
+      el.style.borderColor = '#dc2626';
+      valid = false;
+      if (!firstError) firstError = el;
+    }
+  });
+
+  // Required radio groups
+  var requiredRadios = [
+    'transport','smartphone','warehouse_exp',
+    'on_feet','lifting','fast_pace','judgment_calls','ladder',
+    'morning_commit','fired',
+    'schedule_type','tenure_goal','growth_interest','coachable'
+  ];
+  requiredRadios.forEach(function(name) {
+    var group = document.querySelector('.radio-group[data-name="' + name + '"]');
+    if (!group) return;
+    if (!group.querySelector('input[type="radio"]:checked')) {
+      group.style.outline = '2px solid #dc2626';
+      group.style.borderRadius = '8px';
+      valid = false;
+      if (!firstError) firstError = group;
+    }
+  });
+
+  // Required days checkboxes
+  var daysGroup = document.querySelector('.check-group[data-name="days"]');
+  if (daysGroup && !daysGroup.querySelector('input[type="checkbox"]:checked')) {
+    daysGroup.style.outline = '2px solid #dc2626';
+    daysGroup.style.borderRadius = '8px';
+    valid = false;
+    if (!firstError) firstError = daysGroup;
+  }
+
+  if (!valid) {
+    if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // Submit
+  var btn = document.querySelector('.btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '&#9203;&nbsp; Submitting…';
+
+  var formEl = this;
+
+  fetch('https://script.google.com/macros/s/AKfycbwR7Wx26iUr0d2XO5UeRZP7q38MLpCIcLIO4UA_uq1XQp_-9MqYQqT3TVS20c0_fxVg/exec', {
+    method: 'POST',
+    mode: 'no-cors',
+    redirect: 'follow',
+    body: new FormData(formEl)
+  })
+  .then(function() {
+    var s = document.getElementById('success-screen');
+    s.style.display = 'block';
+    s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    formEl.reset();
+    document.querySelectorAll('.radio-option, .check-option').forEach(function(o) {
+      o.classList.remove('active');
+    });
+    document.getElementById('detailVal').textContent = '7';
+    document.getElementById('relVal').textContent = '8';
+    btn.disabled = false;
+    btn.innerHTML = '&#128228;&nbsp; Submit Application';
+  })
+  .catch(function(err) {
+    console.error('Submit error', err);
+    btn.disabled = false;
+    btn.innerHTML = '&#128228;&nbsp; Submit Application';
+    alert('There was a problem submitting your application. Please try again.');
+  });
+});
+</script>
+</body>
+</html>
